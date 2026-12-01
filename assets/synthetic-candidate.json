@@ -1,0 +1,151 @@
+{
+  "_notice": "SYNTHETIC INTERFACE EXAMPLE ONLY — not a scientific claim, official case, or prepared answer.",
+  "case_id": "synthetic-example",
+  "status": "success",
+  "papers": [
+    {"source_id": "primary", "title": "Synthetic Study A", "doi": null, "authors": [], "license": "synthetic test input"},
+    {"source_id": "secondary", "title": "Synthetic Study B", "doi": null, "authors": [], "license": "synthetic test input"}
+  ],
+  "nodes": [
+    {
+      "id": "method-raman",
+      "label": "Raman spectroscopy",
+      "type": "method",
+      "scope": "concept",
+      "aliases": ["RS"],
+      "evidence": [
+        {"source_id": "primary", "paragraph_id": "syn-p1", "quote": "Raman spectroscopy (RS)"},
+        {"source_id": "secondary", "paragraph_id": "syn-s1", "quote": "Raman spectroscopy (RS)"}
+      ]
+    },
+    {
+      "id": "sample-primary",
+      "label": "synthesized MoS2 monolayers (primary sample)",
+      "type": "sample",
+      "scope": "study_specific",
+      "aliases": ["MoS2 monolayers"],
+      "evidence": [{"source_id": "primary", "paragraph_id": "syn-p1", "quote": "synthesized MoS2 monolayers"}]
+    },
+    {
+      "id": "sample-secondary",
+      "label": "exfoliated MoS2 monolayers (secondary sample)",
+      "type": "sample",
+      "scope": "study_specific",
+      "aliases": ["MoS2 monolayers"],
+      "evidence": [{"source_id": "secondary", "paragraph_id": "syn-s1", "quote": "exfoliated MoS2 monolayers at 80 K"}]
+    },
+    {
+      "id": "metric-strain-primary",
+      "label": "strain (primary measurement)",
+      "type": "metric",
+      "scope": "study_specific",
+      "aliases": ["strain"],
+      "evidence": [{"source_id": "primary", "paragraph_id": "syn-p1", "quote": "measure their strain"}]
+    },
+    {
+      "id": "metric-strain-secondary",
+      "label": "strain (secondary measurement)",
+      "type": "metric",
+      "scope": "study_specific",
+      "aliases": ["strain"],
+      "evidence": [{"source_id": "secondary", "paragraph_id": "syn-s1", "quote": "measure the strain of exfoliated MoS2 monolayers"}]
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-apply-primary",
+      "subject": "method-raman",
+      "predicate": "applied_to",
+      "object": "sample-primary",
+      "conditions": "synthesized primary sample; temperature not reported in syn-p2",
+      "claim_mode": "direct",
+      "evidence_strength": "direct",
+      "evidence": [{"source_id": "primary", "paragraph_id": "syn-p1", "quote": "We synthesized MoS2 monolayers and used Raman spectroscopy (RS) to measure their strain"}]
+    },
+    {
+      "id": "edge-measure-primary",
+      "subject": "method-raman",
+      "predicate": "measures",
+      "object": "metric-strain-primary",
+      "conditions": "primary measurement; temperature not reported in syn-p2",
+      "claim_mode": "direct",
+      "evidence_strength": "direct",
+      "evidence": [{"source_id": "primary", "paragraph_id": "syn-p1", "quote": "used Raman spectroscopy (RS) to measure their strain"}]
+    },
+    {
+      "id": "edge-apply-secondary",
+      "subject": "method-raman",
+      "predicate": "applied_to",
+      "object": "sample-secondary",
+      "conditions": "exfoliated secondary sample at 80 K",
+      "claim_mode": "direct",
+      "evidence_strength": "direct",
+      "evidence": [{"source_id": "secondary", "paragraph_id": "syn-s1", "quote": "used Raman spectroscopy (RS) to measure the strain of exfoliated MoS2 monolayers at 80 K"}]
+    },
+    {
+      "id": "edge-measure-secondary",
+      "subject": "method-raman",
+      "predicate": "measures",
+      "object": "metric-strain-secondary",
+      "conditions": "secondary measurement at 80 K",
+      "claim_mode": "direct",
+      "evidence_strength": "direct",
+      "evidence": [{"source_id": "secondary", "paragraph_id": "syn-s1", "quote": "used Raman spectroscopy (RS) to measure the strain of exfoliated MoS2 monolayers at 80 K"}]
+    }
+  ],
+  "alignments": [
+    {
+      "scope": "cross_paper",
+      "decision": "merged",
+      "surfaces": ["Raman spectroscopy", "RS"],
+      "node_ids": ["method-raman"],
+      "rationale": "Both synthetic paragraphs explicitly pair RS with the same full method name; this is a concept merge, not a claim that the experiments are identical.",
+      "evidence": [
+        {"source_id": "primary", "paragraph_id": "syn-p1", "quote": "Raman spectroscopy (RS)"},
+        {"source_id": "secondary", "paragraph_id": "syn-s1", "quote": "Raman spectroscopy (RS)"}
+      ]
+    },
+    {
+      "scope": "cross_paper",
+      "decision": "kept_separate",
+      "surfaces": ["synthesized MoS2 monolayers", "exfoliated MoS2 monolayers"],
+      "node_ids": ["sample-primary", "sample-secondary"],
+      "rationale": "The shared material terminology does not identify one physical sample; preparation and study-specific conditions differ.",
+      "evidence": [
+        {"source_id": "primary", "paragraph_id": "syn-p1", "quote": "synthesized MoS2 monolayers"},
+        {"source_id": "secondary", "paragraph_id": "syn-s1", "quote": "exfoliated MoS2 monolayers at 80 K"}
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conflict-sample-scope",
+      "kind": "condition_difference",
+      "description": "The two MoS2 sample mentions remain separate study-specific objects; the secondary condition is 80 K and the primary temperature is not reported.",
+      "status": "resolved_by_source_scope",
+      "node_ids": ["sample-primary", "sample-secondary"],
+      "edge_ids": ["edge-apply-primary", "edge-apply-secondary"],
+      "evidence": [
+        {"source_id": "primary", "paragraph_id": "syn-p1", "quote": "synthesized MoS2 monolayers"},
+        {"source_id": "primary", "paragraph_id": "syn-p2", "quote": "The measurement temperature was not reported."},
+        {"source_id": "secondary", "paragraph_id": "syn-s1", "quote": "exfoliated MoS2 monolayers at 80 K"}
+      ]
+    }
+  ],
+  "uncertainties": [
+    {"id": "uncertainty-primary-temperature", "description": "Primary paragraph syn-p2 explicitly states that measurement temperature was not reported; none is inferred.", "related_ids": ["sample-primary", "metric-strain-primary"]}
+  ],
+  "changes": [
+    {"action": "initial_build", "details": "Created the synthetic two-source graph from both indexed inputs.", "target_ids": ["method-raman", "sample-primary", "sample-secondary", "metric-strain-primary", "metric-strain-secondary"]},
+    {"action": "merged", "details": "Merged only the explicitly defined method concept and retained both paper-specific evidence items.", "target_ids": ["method-raman"]},
+    {"action": "kept_separate", "details": "Kept the primary and secondary physical samples separate.", "target_ids": ["sample-primary", "sample-secondary"]},
+    {"action": "conflict_recorded", "details": "Recorded different sample conditions without combining measurements.", "target_ids": ["conflict-sample-scope"]}
+  ],
+  "queries": [
+    {"id": "q-method", "question": "Which graph node represents RS?", "type": "search_nodes", "text": "RS"},
+    {"id": "q-measurements", "question": "What study-specific measurements are supported for Raman spectroscopy?", "type": "neighbors", "node": "method-raman", "direction": "out", "predicate": "measures"},
+    {"id": "q-secondary-path", "question": "Is there a supported path from Raman spectroscopy to the secondary strain measurement?", "type": "paths", "from": "method-raman", "to": "metric-strain-secondary", "max_depth": 2, "directed": true},
+    {"id": "q-secondary-relations", "question": "Which applied_to assertions are supported specifically by the secondary source?", "type": "find_relations", "predicate": "applied_to", "source_id": "secondary"},
+    {"id": "q-unreported", "question": "Is there an asserted relation about thermal conductivity?", "type": "find_relations", "text": "thermal conductivity"}
+  ]
+}

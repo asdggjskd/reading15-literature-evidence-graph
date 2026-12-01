@@ -1,0 +1,17 @@
+{
+  "notice": "SYNTHETIC INPUT FOR INTERFACE TESTING ONLY; not an official case or real scientific paper.",
+  "source_id": "primary",
+  "title": "Synthetic Study A",
+  "doi": null,
+  "authors": [],
+  "paragraphs": [
+    {
+      "paragraph_id": "syn-p1",
+      "text": "We synthesized MoS2 monolayers and used Raman spectroscopy (RS) to measure their strain."
+    },
+    {
+      "paragraph_id": "syn-p2",
+      "text": "The measurement temperature was not reported."
+    }
+  ]
+}
